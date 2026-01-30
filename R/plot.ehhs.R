@@ -3,7 +3,7 @@
 #'@param x data (output of \code{\link{calc_ehhs}}).
 #'@param nehhs logical. If \code{TRUE}, plot normalized EHHS.
 #'@param ylim the y limits of the plot
-#'@param type plot type (see code{\link[graphics]{plot.default}}.
+#'@param type plot type (see \code{\link[graphics]{plot.default}}. 
 #'Type \code{"s"} or \code{"S"} yield both (the same) piecewise constant curve.
 #'@param main title for the plot (default \code{NA}, i.e. none).
 #'@param xlab title for the x-axis.

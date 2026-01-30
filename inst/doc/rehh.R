@@ -25,7 +25,7 @@ manhattanplot(ihs)     # plot of the statistics
 cat(readLines("map.inp", n = 6), sep = "\n")
 
 ## ----eval = FALSE-------------------------------------------------------------
-#  ?data2haplohh
+# ?data2haplohh
 
 ## ----example1-----------------------------------------------------------------
 hh <- data2haplohh(hap_file = "bta12_cgu.hap",
@@ -34,15 +34,19 @@ hh <- data2haplohh(hap_file = "bta12_cgu.hap",
                    allele_coding = "map")
 
 ## ----error = TRUE-------------------------------------------------------------
+try({
 hh <- data2haplohh(hap_file = "bta12_cgu.hap",
                    map_file = "map.inp",
                    allele_coding = "map") 
+})
 
 ## ----error = TRUE-------------------------------------------------------------
+try({
 hh <- data2haplohh(hap_file = "bta12_cgu.hap",
                    map_file = "map.inp",
                    chr.name = 18,
                    allele_coding = "map")
+})
 
 ## ----example2-----------------------------------------------------------------
 hh <- data2haplohh(hap_file = "bta12_cgu.thap",
@@ -59,10 +63,12 @@ hh <- data2haplohh(hap_file = "bta12_hapguess_switch.out",
                    allele_coding = "map")
 
 ## ----error = TRUE-------------------------------------------------------------
+try({
 hh <- data2haplohh(hap_file = "bta12_hapguess_switch.out",
                    map_file = "map.inp",
                    chr.name = 12,
                    allele_coding = "map")
+})
 
 ## ----vcf_example, eval = requireNamespace("data.table", quietly = TRUE) & requireNamespace("R.utils", quietly = TRUE)----
 hh <- data2haplohh(hap_file = "bta12_cgu.vcf.gz",
@@ -75,13 +81,13 @@ hh <- data2haplohh(hap_file = "ms.out",
                    position_scaling_factor = 1000)
 
 ## -----------------------------------------------------------------------------
-hh_subset = subset(hh, select.hap = 1:5, min_maf = 0)
+hh_subset <- subset(hh, select.hap = 1:5, min_maf = 0)
 
 ## -----------------------------------------------------------------------------
-hh_subset = subset(hh, select.mrk = -1)
+hh_subset <- subset(hh, select.mrk = -1)
 
 ## ----eval=FALSE---------------------------------------------------------------
-#  ?calc_ehh
+# ?calc_ehh
 
 ## -----------------------------------------------------------------------------
 #example haplohh object (280 haplotypes, 1424 SNPs) see ?haplohh_cgu_bta12 for details
@@ -104,7 +110,7 @@ res$ehh
 ## -----------------------------------------------------------------------------
 res$ihh
 
-## ---- ehh, fig.align = 'center', fig.cap = "Graphical output of the plot.ehh() function", fig.pos = '!h', fig.lp = 'fig:'----
+## ----ehh, fig.align = 'center', fig.cap = "Graphical output of the plot.ehh() function", fig.pos = '!h', fig.lp = 'fig:'----
 plot(res)
 
 ## ----ehh2, fig.align = 'center', fig.cap = "Graphical output of the plot.ehh() function", fig.pos = '!h', fig.lp = 'fig:'----
@@ -113,8 +119,8 @@ plot(calc_ehh(haplohh_cgu_bta12,
               phased = FALSE),
      xlim = c(2.55E7, 3.05E7))
 
-## ---- eval=FALSE--------------------------------------------------------------
-#  ?calc_ehhs
+## ----eval=FALSE---------------------------------------------------------------
+# ?calc_ehhs
 
 ## -----------------------------------------------------------------------------
 data(haplohh_cgu_bta12)
@@ -146,7 +152,7 @@ plot(calc_ehhs(haplohh_cgu_bta12,
                phased = FALSE))
 
 ## ----eval=FALSE---------------------------------------------------------------
-#  ?scan_hh
+# ?scan_hh
 
 ## -----------------------------------------------------------------------------
 data(haplohh_cgu_bta12)
@@ -188,28 +194,28 @@ identical(slow_scan[, "IES"], scan[, "IES"])
 identical(slow_scan[, "INES"], scan[, "INES"])
 
 ## ----ihh2ihs1, eval = FALSE---------------------------------------------------
-#  ## demo code - no data files for all chromosomes provided
-#  for(i in 1:29) {
-#    # haplotype file name for each chromosome
-#    hap_file = paste("hap_chr_", i, ".cgu", sep = "")
-#    # create internal representation
-#    hh <- data2haplohh(hap_file = hap_file,
-#                       map_file = "map.inp",
-#                       chr.name = i,
-#                       allele_coding = "map")
-#    # perform scan on a single chromosome (calculate iHH values)
-#    scan <- scan_hh(hh)
-#    # concatenate chromosome-wise data frames to
-#    # a data frame for the whole genome
-#    # (more efficient ways certainly exist...)
-#    if (i == 1) {
-#      wgscan <- scan
-#    } else {
-#      wgscan <- rbind(wgscan, scan)
-#    }
-#  }
-#  # calculate genome-wide iHS values
-#  wgscan.ihs <- ihh2ihs(wgscan)
+# ## demo code - no data files for all chromosomes provided
+# for(i in 1:29) {
+#   # haplotype file name for each chromosome
+#   hap_file <- paste("hap_chr_", i, ".cgu", sep = "")
+#   # create internal representation
+#   hh <- data2haplohh(hap_file = hap_file,
+#                      map_file = "map.inp",
+#                      chr.name = i,
+#                      allele_coding = "map")
+#   # perform scan on a single chromosome (calculate iHH values)
+#   scan <- scan_hh(hh)
+#   # concatenate chromosome-wise data frames to
+#   # a data frame for the whole genome
+#   # (more efficient ways certainly exist...)
+#   if (i == 1) {
+#     wgscan <- scan
+#   } else {
+#     wgscan <- rbind(wgscan, scan)
+#   }
+# }
+# # calculate genome-wide iHS values
+# wgscan.ihs <- ihh2ihs(wgscan)
 
 ## ----ihh2ihs2-----------------------------------------------------------------
 library(rehh.data)
@@ -402,9 +408,9 @@ plot(haplen,
 
 ## -----------------------------------------------------------------------------
 # finding the index number of marker "F1205400"
-mrk.nr = which(mrk.names(haplohh_cgu_bta12) == "F1205400")
+mrk.nr <- which(mrk.names(haplohh_cgu_bta12) == "F1205400")
 # subset of all markers on the "left" of the focal one
-hh_left = subset(haplohh_cgu_bta12, select.mrk = 1:mrk.nr)
+hh_left <- subset(haplohh_cgu_bta12, select.mrk = 1:mrk.nr)
 # check for duplicated rows
 which(duplicated(haplo(hh_left)))
 # row 248 is identical to a previous row, but which one?

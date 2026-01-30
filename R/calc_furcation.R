@@ -158,14 +158,16 @@ calc_furcation <-
         
         ftree <- new("ftree")
         
+        nbr_nodes <- allelefurcation_list[[5]]
+
         #change indexing from C to R
-        ftree@node_parent <- allelefurcation_list[[2]] + 1L
+        ftree@node_parent <- allelefurcation_list[[2]][seq_len(nbr_nodes)] + 1L
         #replace marker index by its chromosomal position
         ftree@node_pos <-
-          positions(haplohh)[allelefurcation_list[[1]] + 1L]
+          positions(haplohh)[allelefurcation_list[[1]][seq_len(nbr_nodes)] + 1L]
         #transform to logical
         ftree@node_with_missing_data <-
-          as.logical(allelefurcation_list[[3]])
+          as.logical(allelefurcation_list[[3]][seq_len(nbr_nodes)])
         #change indexing from C to R
         ftree@label_parent <- allelefurcation_list[[4]] + 1L
         

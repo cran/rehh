@@ -37,9 +37,8 @@ Gautier, M. and Naves, M. (2011). Footprints of selection in the ancestral admix
 
 Gautier, M., Klassmann,  A. and Vitalis, R. (2017). rehh 2.0: a reimplementation of the R package rehh to detect positive selection from haplotype structure. \emph{Molecular Ecology Resources}, \strong{17}, 78-90.
 
-Klassmann, A. and Gautier, M. (2020). Detecting selection using Extended Haplotype
-Homozygosity-based statistics on unphased or unpolarized data (preprint). 
-https://doi.org/10.22541/au.160405572.29972398/v1
+Klassmann, A. and Gautier, M. (2022). Detecting selection using extended haplotype homozygosity (EHH)-based statistics in unphased or unpolarized data. \emph{PLoS One}. \strong{17}(1):e0262024
+\doi{10.1371/journal.pone.0262024}
 }
 \seealso{
 \code{\link{data2haplohh}}, \code{\link{remove.example.files}}

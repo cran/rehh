@@ -59,7 +59,7 @@ For illustration purposes, several example input files as well as R objects are 
   
   - Two tiny invented examples, each in our "standard" haplotype format (see section \@ref(input)) and in *variant call format* (*vcf*). The first example was used in [@Gautier2017] for the explanation of the various statistics calculated by this package. The second example is an extension of the former including multi-allelic markers and missing values. Both sets are discussed in depth in a second vignette.
     
-  - Further three tiny examples used for the supplement on Site Frequency Spectrum-based methods of [@Klassmann2020].
+  - Further three tiny examples used for the supplement on Site Frequency Spectrum-based methods of [@Klassmann2022].
   
   - An output file of the program *ms* containing two small simulated haplotype samples. 
   
@@ -293,11 +293,11 @@ Sometimes it might be of interest to restrict the computation of statistics to s
 
 For example, to restrict the output of *ms* (see section \@ref(LoadDataEx5)) to the first five haplotypes and filter out monomorphic sites, we apply
 ```{r}
-hh_subset = subset(hh, select.hap = 1:5, min_maf = 0)
+hh_subset <- subset(hh, select.hap = 1:5, min_maf = 0)
 ```
 while the following command omits the first marker:
 ```{r}
-hh_subset = subset(hh, select.mrk = -1)
+hh_subset <- subset(hh, select.mrk = -1)
 ```
 
 # Computing *EHH*, *EHHS* and their "integrals" *iHH* and *iES*
@@ -388,7 +388,7 @@ The function `calc_ehh()` computes *EHH* for all alleles of a focal marker $s$ r
 
 Three options can be specified to constrain the computation of *EHH*:
 
-- `limehh` sets a threshold below which further calculation of *EHH* is stopped. Its default value is 0.05. Note that lowering this cut-off might actually decrease the power to detect selective events since under neutrality a tiny fraction of sequences has very long shared haplotypes which, if not capped, confound the signal of selection [@Klassmann2020].
+- `limehh` sets a threshold below which further calculation of *EHH* is stopped. Its default value is 0.05. Note that lowering this cut-off might actually decrease the power to detect selective events since under neutrality a tiny fraction of sequences has very long shared haplotypes which, if not capped, confound the signal of selection [@Klassmann2022].
 
 - `limhaplo` defines the smallest acceptable number of evaluated chromosomes and has a default (and mimimum) value of 2. This parameter might be increased if missing values are suspected to be non-randomly distributed leading to a biased drop-out of evaluated chromosomes.
 
@@ -477,7 +477,7 @@ res <- calc_ehhs(haplohh_cgu_bta12,
                  include_nhaplo = TRUE)
 ```
 
-The output is similar to that of `calc_ehh()`, except that there are no alleles to be distinguished, but instead the wether *EHHS* is normalized or not. A list with four elements is obtained: 
+The output is similar to that of `calc_ehh()`, except that here it does not distinguish two alleles, but unnormalized and normalized *EHHS*. A list with four elements is obtained: 
 
 1. `mrk.name`: the name/identifier of the focal marker.
 2. `ehhs`: a data frame with *EHHS* and *nEHHS* values along the chromosome around the focal marker. Optionally, the column `NHAPLO` can be included to show how many chromosomes were evaluated at each marker.
@@ -629,7 +629,7 @@ As a typical workflow for performing a whole genome scan one might run `scan_hh(
 ## demo code - no data files for all chromosomes provided
 for(i in 1:29) {
   # haplotype file name for each chromosome
-  hap_file = paste("hap_chr_", i, ".cgu", sep = "")
+  hap_file <- paste("hap_chr_", i, ".cgu", sep = "")
   # create internal representation
   hh <- data2haplohh(hap_file = hap_file,
                      map_file = "map.inp", 
@@ -1016,9 +1016,9 @@ plot(haplen,
 We give a small example on how to check visual results by directly accessing the data of the `haplohh-class` object (see also its documentation by `?"haplohh-class"`): from Figures \@ref(fig:newick) or \@ref(fig:haplozoom) it appears that two extended shared haplotypes reach the left border and we might identify them by their labels as `CGU_MN147_2` and `CGU_MN153_2`. We can prove that there are indeed exactly two haplotypes in the sample which are identical within the complete region to the "left" of the focal marker:
 ```{r}
 # finding the index number of marker "F1205400"
-mrk.nr = which(mrk.names(haplohh_cgu_bta12) == "F1205400")
+mrk.nr <- which(mrk.names(haplohh_cgu_bta12) == "F1205400")
 # subset of all markers on the "left" of the focal one
-hh_left = subset(haplohh_cgu_bta12, select.mrk = 1:mrk.nr)
+hh_left <- subset(haplohh_cgu_bta12, select.mrk = 1:mrk.nr)
 # check for duplicated rows
 which(duplicated(haplo(hh_left)))
 # row 248 is identical to a previous row, but which one?
@@ -1074,7 +1074,7 @@ In the presumably rare cases where phasing is not feasible, *EHH* or *EHHS* can 
 For the within-population statistic *iHS*, the latter requirement concerns both major and minor alleles of a marker and scans should not be performed on samples comprising less than 100 sequences. Even for sample sizes of 200 sequences, meaningful estimation of *iHS* is hence restricted to variants of intermediate frequencies, i.e. high minor frequency.
 
 For the cross-population statistics *Rsb* and *XP-EHH* a minimum number of 30 sequences from homozygous individuals is usually fulfilled if the sample size of each population exceeds 60 sequences. 
-Hence, for unphased sequences the following parameters shoudl be set:
+Hence, for unphased sequences the following parameters should be set:
 
 - the option `phased` of the functions `calc_ehh()`, `calc_ehhs()` and `scan_hh()` must be set to `FALSE`. However, if the data is actually phased, this entails a substantial loss of power to detect selection!
 
@@ -1084,7 +1084,7 @@ A few shared haplotypes of extreme length are usually encountered in neutrally e
 - in function `ihh2ihs()`, hence for a within-population scan using *iHH* values, in addition to the filtering by the MAF of core alleles (parameter `min_maf`, default 0.05), a minimum absolute number of evaluated haplotypes should be set by parameter `min_nhaplo`; this value should never be lower than 10 and, if the sample size allows, be as high as 30. 
 - if the latter option is set to 20 or lower, a further cut-off, supplementing `limehh`, namely `limhomohaplo` should be set to 4, meaning that calculation of *EHH*/*EHHS* is stopped when less than 4 sequences (two individuals) remain homozygous.
 
-See [@Klassmann2020] for a study on estimating *iHS*, *Rsb* and *XP-EHH* using unphased sequences. 
+See [@Klassmann2022] for a study on estimating *iHS*, *Rsb* and *XP-EHH* using unphased sequences. 
 
 
 ## Dealing with unpolarized data {#polarizing}
@@ -1097,7 +1097,7 @@ Hence two parameters are important when dealing with unpolarized data:
 - since in this case the internal coding of alleles as 0,1,2 etc. conveys no information about ancestral status, it is appropriate to set the parameter `polarized` in function `scan_hh` to `FALSE`: *iHH* values are then computed for the major (most frequent) and minor (second-most frequent) alleles.
 - the standardization of *iHS* for such data should NOT be done in a frequency-dependent manner and consequently the parameter `freqbin` in the function `ihh2ihs()` should be set to 1 (one bin). 
 
-Simulations have shown that neglecting ancestry status reduces the strength of the signal, yet conspicuous values remain clustered; consequently, a delineation of candidate regions of selection should rely primarily on this latter feature. For a more detailed analysis see [@Klassmann2020]. 
+Simulations have shown that neglecting ancestry status reduces the strength of the signal, yet conspicuous values remain clustered; consequently, a delineation of candidate regions of selection should rely primarily on this latter feature. For a more detailed analysis see [@Klassmann2022]. 
 
 \clearpage
 # Differences to the program *hapbin* {#hapbin}

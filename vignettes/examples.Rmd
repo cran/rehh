@@ -33,9 +33,9 @@ knitr::opts_chunk$set(comment = ">", fig.align = 'center', fig.height = 4.5, fig
 Despite a bewildering nomenclature, the idea of *Extended Haplotype Homozygosity* is simple. Consider the following alignment of nucleotide sequences where only bi-allelic sites have been retained:
 
 ```{r echo = FALSE, fig.height = 3, fig.width = 3}
-oldpar = par(mar = rep(0.1, 4))
+oldpar <- par(mar = rep(0.1, 4))
 plot.new()
-seq = c(
+seq <- c(
   "AACTCAGACGA",
   "AAGCGACAACT",
   "ACGTCACACCA",
@@ -46,7 +46,7 @@ seq = c(
   "AAGCCGGACCT"
 )
 for (i in seq_along(seq)) {
-  n = strsplit(seq[i], "")[[1]]
+  n <- strsplit(seq[i], "")[[1]]
   text(((0:10) + 0.5) / 11, (8 - i) / 8 + 1 / 16, n)
 }
 transparent_red <- adjustcolor("red", alpha.f = 0.5)
@@ -69,7 +69,7 @@ par(oldpar)
 
 The colored areas mark the maximal extension to which at least two sequences carrying the same *focal allele* are identical, i.e. homozygous to each other. The average length of all sequence-pairwise *shared haplotypes* yields the *iHH* scores for the two central alleles, respectively. The (unstandardized) *iHS* value is the log ratio of them. The statistics *XP-EHH* and *Rsb* are constructed in the same way with the two alleles replaced by two populations and while *Rsb* is normalized to 1 at the focal position, *XP-EHH* is not. That's all!
 
-This vignette analyses in great detail two small example data sets delivered with the package *rehh* (see main vignette). They have been constructed to ease comprehension of the relevant statistics and functionality of the package. The first example has been already discussed in [@Gautier2017] while the second set is an extension to include multiple markers and missing values. The modifications for unphased or unpolarized data have been described in [@Klassmann2020].
+This vignette analyses in great detail two small example data sets delivered with the package *rehh* (see main vignette). They have been constructed to ease comprehension of the relevant statistics and functionality of the package. The first example has been already discussed in [@Gautier2017] while the second set is an extension to include multiple markers and missing values. The modifications for unphased or unpolarized data have been described in [@Klassmann2022].
 
 The pattern of variation seen in the sets and in the alignment above is intended to reflect an evolutionary scenario of an "on-going selective sweep" with one allele of the central marker experiencing strong selection.
 
@@ -483,7 +483,7 @@ Now we know that actually the first derived allele at marker `rs6` is of interes
 It is tempting to combine the two derived alleles by overwriting the internal coding and yielding a bi-allelic marker. This, however, entails a completely new pattern of extended haplotypes and a distortion of the statistics. Another approach may be to exclude the chromosomes carrying the less interesting allele from the analysis as done below:
 
 ```{r}
-hh_subset = subset(hh,
+hh_subset <- subset(hh,
                    # exclude haplotypes with allele 2 at "rs6"
                    select.hap = haplo(hh)[ ,"rs6"] != 2, 
                    min_perc_geno.mrk = 50)

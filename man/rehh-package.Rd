@@ -4,24 +4,9 @@
 \name{rehh-package}
 \alias{rehh}
 \alias{rehh-package}
-\title{rehh: Searching for Footprints of Selection using 'Extended Haplotype
-        Homozygosity' Based Tests}
+\title{rehh: Searching for Footprints of Selection using 'Extended Haplotype Homozygosity' Based Tests}
 \description{
-Population genetic data such as 'Single Nucleotide
-        Polymorphisms' (SNPs) is often used to identify genomic regions
-        that have been under recent natural or artificial selection
-        and might provide clues about the molecular mechanisms of adaptation. 
-        One approach, the concept of an 'Extended Haplotype Homozygosity' (EHH), 
-        introduced by (Sabeti 2002) <doi:10.1038/nature01140>, has given rise to 
-        several statistics designed for whole genome scans. 
-        The package provides functions to compute three of these,
-        namely: 'iHS' (Voight 2006) <doi:10.1371/journal.pbio.0040072> for
-        detecting positive or 'Darwinian' selection within a single population as well as
-        'Rsb' (Tang 2007) <doi:10.1371/journal.pbio.0050171> and 
-        'XP-EHH' (Sabeti 2007) <doi:10.1038/nature06250>, targeted
-        at differential selection between two populations. 
-        Various plotting functions are included to facilitate
-        visualization and interpretation of these statistics.
+Population genetic data such as 'Single Nucleotide Polymorphisms' (SNPs) is often used to identify genomic regions that have been under recent natural or artificial selection and might provide clues about the molecular mechanisms of adaptation. One approach, the concept of an 'Extended Haplotype Homozygosity' (EHH), introduced by (Sabeti 2002) \doi{10.1038/nature01140}, has given rise to several statistics designed for whole genome scans. The package provides functions to compute three of these, namely: 'iHS' (Voight 2006) \doi{10.1371/journal.pbio.0040072} for detecting positive or 'Darwinian' selection within a single population as well as 'Rsb' (Tang 2007) \doi{10.1371/journal.pbio.0050171} and 'XP-EHH' (Sabeti 2007) \doi{10.1038/nature06250}, targeted at differential selection between two populations. Various plotting functions are included to facilitate visualization and interpretation of these statistics.
 }
 \details{
 See \code{vignette("rehh", package = "rehh")} for an overview of the package and
@@ -37,9 +22,8 @@ genome-wide SNP data from haplotype structure. \emph{Bioinformatics}, \strong{28
 Gautier M., Klassmann A., and Vitalis R. (2017). rehh 2.0: a reimplementation of the R package
 rehh to detect positive selection from haplotype structure. \emph{Molecular Ecology Resources}, \strong{17}, 78-90.
 
-Klassmann, A. and Gautier, M. (2020). Detecting selection using Extended Haplotype
-Homozygosity-based statistics on unphased or unpolarized data (preprint). 
-https://doi.org/10.22541/au.160405572.29972398/v1
+Klassmann, A. and Gautier, M. (2022). Detecting selection using extended haplotype homozygosity (EHH)-based statistics in unphased or unpolarized data. \emph{PLoS One}. \strong{17}(1):e0262024
+\doi{10.1371/journal.pone.0262024}
 
 Sabeti, P.C. et al. (2002). Detecting recent positive selection in the human genome from haplotype structure. \emph{Nature}, \strong{419}, 832-837.
 

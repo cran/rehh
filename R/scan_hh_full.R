@@ -66,9 +66,8 @@
 #
 #'@references Gautier, M. and Naves, M. (2011). Footprints of selection in the ancestral admixture of a New World Creole cattle breed. \emph{Molecular Ecology}, \strong{20}, 3128-3143.
 #'
-#'Klassmann, A. and Gautier, M. (2020). Detecting selection using Extended Haplotype
-#'Homozygosity-based statistics on unphased or unpolarized data (preprint). 
-#'https://doi.org/10.22541/au.160405572.29972398/v1
+#'Klassmann, A. and Gautier, M. (2022). Detecting selection using extended haplotype homozygosity (EHH)-based statistics in unphased or unpolarized data. \emph{PLoS One}. \strong{17}(1):e0262024
+#'\doi{10.1371/journal.pone.0262024}
 #'
 #'Sabeti, P.C. et al. (2002). Detecting recent positive selection in the human genome from haplotype structure. \emph{Nature}, \strong{419}, 832-837.
 #'
@@ -90,6 +89,18 @@
 #'scan_full <- scan_hh_full(haplohh_cgu_bta12, discard_integration_at_border = FALSE)
 #'#both yield identical results within numerical precision
 #'all.equal(scan, scan_full)
+#'#calculate iHH "by hand"
+#'m <- calc_pairwise_haplen(haplohh_cgu_bta12, mrk = "F1205400")
+#'#extract alleles of focal marker
+#'foc_alleles <- haplo(haplohh_cgu_bta12)[, "F1205400"]
+#'#subset matrix to contain only ancestral or derived pairwise haplotype lengths
+#'m_A <- m[foc_alleles == 0, foc_alleles == 0]
+#'m_D <- m[foc_alleles == 1, foc_alleles == 1]
+#'#calculate mean values (the matrices are symmetric and their diagonal is zero)
+#'mean(m_A[upper.tri(m_A)])
+#'mean(m_D[upper.tri(m_D)])
+#'# compare with IHH_A and IHH_D from full scan
+#'scan_full["F1205400", ]
 #'@export
 scan_hh_full <-
   function(haplohh,

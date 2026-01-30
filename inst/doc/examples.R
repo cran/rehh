@@ -2,9 +2,9 @@
 knitr::opts_chunk$set(comment = ">", fig.align = 'center', fig.height = 4.5, fig.width = 4.5, fig.show = "hold")
 
 ## ----echo = FALSE, fig.height = 3, fig.width = 3------------------------------
-oldpar = par(mar = rep(0.1, 4))
+oldpar <- par(mar = rep(0.1, 4))
 plot.new()
-seq = c(
+seq <- c(
   "AACTCAGACGA",
   "AAGCGACAACT",
   "ACGTCACACCA",
@@ -15,7 +15,7 @@ seq = c(
   "AAGCCGGACCT"
 )
 for (i in seq_along(seq)) {
-  n = strsplit(seq[i], "")[[1]]
+  n <- strsplit(seq[i], "")[[1]]
   text(((0:10) + 0.5) / 11, (8 - i) / 8 + 1 / 16, n)
 }
 transparent_red <- adjustcolor("red", alpha.f = 0.5)
@@ -68,7 +68,7 @@ hh_none <- data2haplohh(hap_file = "example1.hap",
                         verbose = FALSE)
 identical(hh, hh_none)
 
-## ---- eval = requireNamespace("data.table", quietly = TRUE)-------------------
+## ----eval = requireNamespace("data.table", quietly = TRUE)--------------------
 hh_vcf <- data2haplohh(hap_file = "example1.vcf",
                        vcf_reader = "data.table",
                        verbose = FALSE)
@@ -210,7 +210,7 @@ hh_none <- data2haplohh(hap_file = "example2.hap",
                         verbose = FALSE)
 identical(hh, hh_none)
 
-## ---- eval = requireNamespace("data.table", quietly = TRUE)-------------------
+## ----eval = requireNamespace("data.table", quietly = TRUE)--------------------
 hh_vcf <- data2haplohh(hap_file = "example2.vcf",
                        min_perc_geno.mrk = 50,
                        vcf_reader = "data.table",
@@ -260,7 +260,7 @@ ihs
 manhattanplot(ihs, threshold = c(-1.5, 1.5), ylim = c(-2.5,2.5), pch = 20)
 
 ## -----------------------------------------------------------------------------
-hh_subset = subset(hh,
+hh_subset <- subset(hh,
                    # exclude haplotypes with allele 2 at "rs6"
                    select.hap = haplo(hh)[ ,"rs6"] != 2, 
                    min_perc_geno.mrk = 50)

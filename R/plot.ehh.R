@@ -2,7 +2,7 @@
 #'@description Plot curve of EHH values around a focal marker.
 #'@param x data (output of \code{\link{calc_ehh}}).
 #'@param ylim the y limits of the plot
-#'@param type plot type (see code{\link[graphics]{plot.default}} and \code{\link[graphics]{matplot}}). 
+#'@param type plot type (see \code{\link[graphics]{plot.default}} and \code{\link[graphics]{matplot}}). 
 #'Type \code{"s"} or \code{"S"} yield both (the same) piecewise constant curve.
 #'@param main title for the plot (default \code{NA}, i.e. none).
 #'@param xlab title for the x-axis.

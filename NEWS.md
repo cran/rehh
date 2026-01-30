@@ -1,3 +1,10 @@
+### rehh 3.2.3 (January 30, 2026)
+
+* due to a change in the C<->R API in R version 4.6., resizing of vectors in calc_furcation() 
+using deprecated C function SETLENGTH() has moved from C to R
+* added options "negativeThreshold" and "keepNA" in function calc_candidate_regions()
+* added examples for usage of calc_candidate_regions()
+
 ### rehh 3.2.2 (September 15, 2021)
 
 * bug-fix: calc_candidate_regions() produced error if a chromosome contained only for a single site a score

@@ -29,3 +29,16 @@ bibentry(bibtype = "Article",
          pages = "78-90",
          doi = "10.1111/1755-0998.12634",
          textVersion = "Gautier M, Klassmann A, Vitalis R (2017). rehh 2.0: a reimplementation of the R package rehh to detect positive selection from haplotype structure. Molecular Ecology Resources, 17(1) 78-90")
+
+bibentry(bibtype = "Article",
+        author = c(
+          person("Alexander", "Klassmann", role = "aut"),
+          person("Mathieu", "Gautier", role = "aut")
+        ),
+        title = "Detecting selection using extended haplotype homozygosity (EHH)-based statistics in unphased or unpolarized data",
+        journal = "PLoS One",
+        year = 2022,
+        volume = 17,
+        number = 1,
+        doi = "10.1371/journal.pone.0262024",
+        textVersion = "Klassmann A, Gautier M (2022). Detecting selection using extended haplotype homozygosity (EHH)-based statistics in unphased or unpolarized data. PLoS One. 17(1):e0262024")

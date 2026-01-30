@@ -24,7 +24,7 @@
 
 \item{ylim}{the y limits of the plot}
 
-\item{type}{plot type (see code{\link[graphics]{plot.default}}.
+\item{type}{plot type (see \code{\link[graphics]{plot.default}}. 
 Type \code{"s"} or \code{"S"} yield both (the same) piecewise constant curve.}
 
 \item{main}{title for the plot (default \code{NA}, i.e. none).}

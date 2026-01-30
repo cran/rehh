@@ -99,9 +99,8 @@ ehh <- calc_ehh(haplohh_cgu_bta12, mrk = "F1205400")
 \references{
 Gautier, M. and Naves, M. (2011). Footprints of selection in the ancestral admixture of a New World Creole cattle breed. \emph{Molecular Ecology}, \strong{20}, 3128-3143.
 
-Klassmann, A. and Gautier, M. (2020). Detecting selection using Extended Haplotype
-Homozygosity-based statistics on unphased or unpolarized data (preprint). 
-https://doi.org/10.22541/au.160405572.29972398/v1
+Klassmann, A. and Gautier, M. (2022). Detecting selection using extended haplotype homozygosity (EHH)-based statistics in unphased or unpolarized data. \emph{PLoS One}. \strong{17}(1):e0262024
+\doi{10.1371/journal.pone.0262024}
 
 Sabeti, P.C. et al. (2002). Detecting recent positive selection in the human genome from haplotype structure. \emph{Nature}, \strong{419}, 832-837.
 
